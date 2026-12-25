@@ -1,0 +1,14 @@
+{
+  "name": "company-contact-list",
+  "owner": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "plugins": [
+    {
+      "name": "company-contact-list",
+      "source": "./",
+      "description": "Paste a company website and get its employees with positions, work emails, phones, LinkedIn, X and GitHub, each with the page it came from. No login."
+    }
+  ]
+}

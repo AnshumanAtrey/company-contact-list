@@ -1,0 +1,21 @@
+{
+  "name": "company-contact-list",
+  "version": "1.0.0",
+  "description": "Paste a company website and get its employees with positions, work emails, phones, LinkedIn, X and GitHub, each with the page it came from. No login.",
+  "mcpServers": {
+    "company-contact-list": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/company-contact-list",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}

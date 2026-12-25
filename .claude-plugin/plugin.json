@@ -1,0 +1,13 @@
+{
+  "name": "company-contact-list",
+  "displayName": "Company Contact List Finder - URL to Employee Emails & LinkedIn",
+  "description": "Paste a company website and get its employees with positions, work emails, phones, LinkedIn, X and GitHub, each with the page it came from. No login.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/company-contact-list",
+  "repository": "https://github.com/AnshumanAtrey/company-contact-list",
+  "license": "MIT"
+}

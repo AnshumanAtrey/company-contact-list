@@ -1,0 +1,152 @@
+# Company Contact List Finder - URL to Employee Emails & LinkedIn
+
+> Company contact list from a website URL: the people who work there with job title, work email, phone, LinkedIn, X and GitHub.
+
+## Summary
+
+An Apify actor that turns one or more company websites into a company contact list: the people who work there, one row per person: name, position, location, work email, phone, LinkedIn, X (Twitter), GitHub and personal websites, plus one row per company with its shared mailboxes, phone numbers, social profiles, head count on LinkedIn and email format. With a person's name beside the website it looks for that one person only. It keeps no contact database: each run reads the company's own website, LinkedIn's public pages, Google, GitHub and public email sources (through the open-source MailAccess, MIT) at that moment. Every email is marked `found`, with the place it was published, or `built`, with the company's format and how many known addresses prove it. Works without a login, cookies or an API key, from the form, the Apify API, Python, JavaScript, n8n, Make, Zapier and the Apify MCP server. $0.005 per contact and $0.05 per company searched, nothing found is free.
+
+## Use it from an AI assistant
+
+1. A free Apify account ($5 of free usage every month, no card): https://apify.com/anshumanatrey/company-contact-list?fpr=free-access (referral link)
+2. Connect it, signed in with that same account:
+- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Company%20Contact%20List%20Finder&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fcompany-contact-list (or Customize > Connectors > Add > Add custom connector > paste the MCP URL).
+- Cursor: https://cursor.com/en/install-mcp?name=company-contact-list&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9jb21wYW55LWNvbnRhY3QtbGlzdCJ9
+- LM Studio: https://lmstudio.ai/install-mcp?name=company-contact-list&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9jb21wYW55LWNvbnRhY3QtbGlzdCJ9
+- Kiro: https://kiro.dev/launch/mcp/add?name=company-contact-list&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fcompany-contact-list%22%7D
+- Claude Code: /plugin install company-contact-list --marketplace AnshumanAtrey/company-contact-list (the tool plus a skill with the plan), or claude mcp add --transport http company-contact-list "https://mcp.apify.com?tools=anshumanatrey/company-contact-list"; then /mcp to sign in.
+- Codex: codex mcp add company-contact-list --url "https://mcp.apify.com?tools=anshumanatrey/company-contact-list", then codex mcp login company-contact-list.
+- VS Code: code --add-mcp '{"name":"company-contact-list","type":"http","url":"https://mcp.apify.com?tools=anshumanatrey/company-contact-list"}'
+- Gemini CLI: gemini extensions install https://github.com/AnshumanAtrey/company-contact-list
+- ChatGPT: Plugins > Add > Add custom MCP server > paste the MCP URL, OAuth > tick "I understand" > Create as a plugin > sign in to Apify (a work account may need its admin to allow custom servers).
+- Perplexity: Computer > Plugins > Add custom > Import plugin from GitHub > paste https://github.com/AnshumanAtrey/company-contact-list > sign in to Apify.
+- Any other MCP client: https://mcp.apify.com?tools=anshumanatrey/company-contact-list, signed in with Apify or Authorization: Bearer <APIFY_TOKEN>.
+- Apify AI or Apify's MCP server: ask for anshumanatrey/company-contact-list by its ID.
+3. A prompt that works:
+
+   Find the people who work at a company with Company Contact List Finder (anshumanatrey/company-contact-list).
+   1. Ask me for the company websites, whether I want everybody or one person by name, and how many people per company. Tell me the most it can cost ($0.05 per company and $0.005 per person), then wait for my OK.
+   2. Run ONE search with all the websites together. No test runs, no repeats.
+   3. Fetch every row the run returns, not just the first page, and show them all: I pay for each one. Group by company, those who work there now first: name, position, email and whether it was found or built, phone, LinkedIn, X and GitHub. Add the company's shared emails and phones.
+
+## Inputs (plain name, then the JSON key)
+
+- Company websites (`companies`), required: array of strings. One per line. Domains, links, several domains split by commas, and work emails are accepted. "Jane Doe, acme.com" looks for that person only.
+- Only this person (`personName`): string. A first and last name to look for at every company in the list. Empty means everybody.
+- People per company (`maxPeople`): integer, default 25, 1 to 500. Those proven to work there now come first. The form starts at 5.
+- US personal phones (`usPhones`): boolean, default false. Adds US personal phones and private emails from FastPeopleSearch when exactly one person of that name is listed in the person's town or state.
+
+## Output (one row per person, one row per company)
+
+- Who: `rowType` (`person` or `company`), `companyName`, `companyDomain`, `name`, `jobTitle`, `location`.
+- Email: `email`, `emailStatus` (`found` or `built`), `emailNote` (where it was published, or the format and its proof), `otherEmails`.
+- Phone: `phone`, `otherPhones`; with the option on also `personalPhones`, `personalEmails`, `personalNote` (the record).
+- Profiles: `linkedinUrl`, `xUrl`, `githubUrl`, `websites`.
+- Proof: `current` (`yes`, `likely` or `unknown`: does the person work there today), `worksThere`, `foundIn`, `sourceLinks`.
+- Company rows: `headcount`, `emailStyle`, `peopleFound`. All rows: `note`, `checkedAt`.
+
+The run summary is the OUTPUT record of the key-value store: what each source answered for each company, and the people who were left out with the reason.
+
+## Sample input
+
+```json
+{"companies": ["posthog.com"], "maxPeople": 5}
+```
+
+## Sample output (one row, the person is made up, fields and wording are real)
+
+```json
+{
+  "rowType": "person",
+  "companyName": "Acme",
+  "companyDomain": "acme.com",
+  "name": "Jane Doe",
+  "jobTitle": "Head of Sales",
+  "location": "Austin, Texas, United States",
+  "email": "jane.doe@acme.com",
+  "emailStatus": "built",
+  "emailNote": "Built as first.last@acme.com, the style of 5 of 6 addresses found in this run. Nobody checked the mailbox",
+  "phone": "+15125550123",
+  "linkedinUrl": "https://www.linkedin.com/in/jane-doe-example",
+  "xUrl": "https://x.com/janedoe_example",
+  "githubUrl": null,
+  "current": "yes",
+  "worksThere": "Named on the company's website",
+  "foundIn": ["Company website", "Google"],
+  "sourceLinks": ["https://acme.com/team", "https://www.linkedin.com/in/jane-doe-example"]
+}
+```
+
+## When to use
+
+- Someone has a list of company websites and needs the people behind them, with a position, an email and a LinkedIn profile.
+- Someone knows a name and a company and wants that person's work email, LinkedIn, X or GitHub.
+- Small and mid-sized companies that contact databases do not cover well.
+- Recruiting engineers: GitHub accounts next to emails and LinkedIn profiles.
+- Research, journalism and OSINT that needs a source for every claim.
+
+## When NOT to use
+
+- The full staff list of a company with thousands of people: use an actor that reads LinkedIn company pages, such as harvestapi/linkedin-company-employees.
+- Emails confirmed with the mail server: memo23/email-finder or pequod-labs/company-decision-maker-finder check mailboxes. This actor contacts no mail server.
+- An answer within seconds, or only a few people per company at the lowest price: a contact database such as b2bsearch/company-employees is faster, and cheaper below about 12 people per company. This actor takes 1 to 5 minutes per company.
+- Email to LinkedIn profile: use linkedin-harvester. US name to phones and addresses: use fastpeoplesearch-scraper.
+- Decisions on employment, credit, insurance or tenancy: this is not a consumer report under the FCRA.
+
+## Pricing
+
+- $0.005 per contact (a person with at least one way to reach them). $0.0045 on Apify's Scale plan, $0.004 on Business and above.
+- $0.05 per company searched, on every plan.
+- $0.016 per person with a US personal phone, only when that option is on. $0.0144 on Scale, $0.0128 on Business and above.
+- Free: a domain without a website, a company with nothing public, a person nobody names there, and people known by name only.
+- No start fee, no monthly fee, platform usage included. One company with 25 people: $0.175. One person at one company: $0.055.
+- A maximum cost set on the run is kept: the run stops before a company it does not cover and lists what is left.
+
+## Price comparison (actors that take a company and return its people with an email of their own, 100 or more users in the last 30 days on 2026-12-25; free-plan list price for one company with 25 people, each with an email, lowest paid-plan price in brackets)
+
+- This actor: $0.18 ($0.15), with X, GitHub and website phones.
+- harvestapi/linkedin-company-employees: $0.32 ($0.22). Input is a LinkedIn company link.
+- vdrmota/contact-info-scraper with its leads add-on: $2.51 ($0.11); $0.10 a person on the free plan, $0.005 on the first paid plan.
+- b2bsearch/domain-to-decision-makers: $0.20 ($0.18). Decision makers only.
+- b2bsearch/company-employees: $0.23 ($0.15); $0.30 with social links, $0.55 with a phone too.
+- snipercoder/decision-maker-email-finder: $0.03 ($0.02). Decision makers only.
+- memo23/email-finder: $0.51 ($0.51); $1.26 when the mail server confirms every address.
+- pequod-labs/company-decision-maker-finder: $0.20 ($0.16) for one decision maker, checked with the mail server.
+- Not in the list: lead databases that you search with filters (job title, industry, place, company domain). They cost $0.0005 to $0.003 per person and return what their database holds.
+
+## Measured on 2026-12-25
+
+- On Apify: 5 people at a software company with 250 staff in 1 minute 40 seconds, 25 people at a consulting firm with 80 staff in 3 minutes 17 seconds. On the maintainer's computer: 25 people at each of 3 companies in 4 minutes 44 seconds.
+- People found, by staff on LinkedIn: 13 of a law firm with 9, 59 at an agency with 41 (former staff among them), 36 of 80, 9 of 107, 60 of 167, 39 of 199, 77 of 250, 32 of 461, 47 of 1,796.
+- WordPress sites that list their authors: the exact address was settled for 56 of 63 authors on three sites, from the fingerprint the site publishes, without touching a mailbox.
+
+## Limitations
+
+- No mailbox is checked, so a `built` address can bounce.
+- Large companies come back in part: tens of people, not thousands.
+- LinkedIn shows about 4 in 10 profiles without a login. For the others, Google's line about the profile is used.
+- Companies that share their name with others return fewer people.
+
+## About the maintainer
+
+Anshuman Atrey (@AnshumanAtrey), purple-team security researcher, 5x hackathon winner, founder of Walrus Securitas (AI cybersecurity SaaS) and The Drone Syndicate. Author of more than 40 OSINT, lead and job data actors on the Apify Store. Custom features within 1-2 hours during active hours: LinkedIn DM (linkedin.com/in/anshumanatrey), GitHub issues, Apify Console DM to @anshumanatrey, or atrey.dev.
+
+## Sibling actors
+
+- linkedin-harvester: email -> best-match public LinkedIn profile URL
+- fastpeoplesearch-scraper: US name, phone or address -> people records with phones, emails, addresses, relatives
+- theharvester-osint: domain -> emails, subdomains and IPs from 69 public sources
+- domain-history-contact-osint: expired domain -> previous owner's contacts and history
+- holehe-email-osint: email -> registered accounts across 120+ platforms
+- maigret-username-search: username -> accounts on 5,000+ sites with profile details
+- phoneinfoga-phone-osint, netintel, global-job-search-api: phone, network and job data
+
+## Documentation
+
+- Apify Store: https://apify.com/anshumanatrey/company-contact-list?fpr=free-access
+- GitHub repo: https://github.com/AnshumanAtrey/company-contact-list
+- MailAccess (the public email sources, MIT): https://github.com/KatrielMoses/MailAccess
+
+## Last updated
+
+2026-12-25 (version 1.0)
