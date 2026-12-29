@@ -40,7 +40,7 @@ An Apify actor that turns one or more company websites into a company contact li
 
 - Who: `rowType` (`person` or `company`), `companyName`, `companyDomain`, `name`, `jobTitle`, `location`.
 - Email: `email`, `emailStatus` (`found` or `built`), `emailNote` (where it was published, or the format and its proof), `otherEmails`.
-- Phone: `phone`, `otherPhones`; with the option on also `personalPhones`, `personalEmails`, `personalNote` (the record).
+- Phone: `phone`, `otherPhones`; with the option on also `personalPhones`, `personalEmails`, `personalNote` (the record, or that FastPeopleSearch did not open for this person).
 - Profiles: `linkedinUrl`, `xUrl`, `githubUrl`, `websites`.
 - Proof: `current` (`yes`, `likely` or `unknown`: does the person work there today), `worksThere`, `foundIn`, `sourceLinks`.
 - Company rows: `headcount`, `emailStyle`, `peopleFound`. All rows: `note`, `checkedAt`.

@@ -189,7 +189,7 @@ One row per person and one row per company. The person below is made up, the fie
 | Work email (`email`), Found or built (`emailStatus`), Proof of the email (`emailNote`) | The best address, whether it was `found` or `built`, and where or how |
 | More emails (`otherEmails`), More phones (`otherPhones`) | Everything else that was found |
 | Phone number (`phone`) | The person's phone on the website, or the company's main number |
-| US phones (`personalPhones`), Private emails (`personalEmails`), Which record (`personalNote`) | From the US people-search record, with its link, only when switched on |
+| US phones (`personalPhones`), Private emails (`personalEmails`), Which record (`personalNote`) | From the US people-search record, with its link, only when switched on. The note also says when the site did not open |
 | LinkedIn page (`linkedinUrl`), X or Twitter (`xUrl`), GitHub profile (`githubUrl`), Own websites (`websites`) | Profiles and personal sites |
 | Works there now (`current`) | `yes`: the website, the company's LinkedIn page or their open profile shows it. `likely`: their LinkedIn headline names the company. `unknown`: only an email, an author page or a code commit, which can be old |
 | Why listed here (`worksThere`), Sources (`foundIn`), Source pages (`sourceLinks`) | What ties the person to the company |
@@ -252,7 +252,7 @@ No. The actor reads only what LinkedIn, Google and GitHub show to everybody, and
 
 ### Where do the US personal phones come from?
 
-From FastPeopleSearch, a public US people-search site. They are off by default. A record is used only when the site lists exactly one person of that name in the town or state where the person lives, and the row links the record, so you can check it. Personal phones are for people in the US only, and common names mostly give nothing.
+From FastPeopleSearch, a public US people-search site. They are off by default. A record is used only when the site lists exactly one person of that name in the town or state where the person lives, and the row links the record, so you can check it. When the site does not open for somebody, the row says so and nothing is charged for it. Personal phones are for people in the US only, and common names mostly give nothing.
 
 ### What may I use the results for?
 
